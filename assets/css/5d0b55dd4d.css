@@ -62,13 +62,19 @@
   nav.primary > ul > li > button{
     font:600 14px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--navy);
     background:none;border:0;cursor:pointer;height:100%;padding:0 20px;display:flex;align-items:center;gap:8px;position:relative}
+  nav.primary > ul > li > a svg,
   nav.primary > ul > li > button svg{width:10px;height:10px;transition:transform .2s}
   nav.primary > ul > li > a::after,
   nav.primary > ul > li > button::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:3px;background:var(--sky);transform:scaleX(0);transition:transform .25s}
+  nav.primary > ul > li:hover > a::after,
+  nav.primary > ul > li:focus-within > a::after,
+  nav.primary > ul > li.open > a::after,
   nav.primary > ul > li:hover > button::after,
   nav.primary > ul > li:focus-within > button::after,
   nav.primary > ul > li.open > button::after,
   nav.primary > ul > li > a:hover::after{transform:scaleX(1)}
+  nav.primary > ul > li:hover > a svg,
+  nav.primary > ul > li.open > a svg,
   nav.primary > ul > li:hover > button svg,
   nav.primary > ul > li.open > button svg{transform:rotate(180deg)}
   nav.primary .cta{margin-left:16px;align-self:center}
