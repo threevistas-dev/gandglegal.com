@@ -248,7 +248,14 @@
     .mega-cards{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:960px){
+    body{display:flex;flex-direction:column}
+    .wrap{width:100%}
+    header.site{order:-2}
+    .utility{order:-1;position:sticky;top:88px;z-index:49;background:var(--accent);border-bottom:0;color:#fff}
     .utility .left{display:none}
+    .utility .right{width:100%;gap:16px}
+    .utility .phone{margin-left:auto;color:#fff}
+    .utility .phone::before{content:"Call Now ";font-weight:600}
     .burger{display:block}
     nav.primary{position:absolute;top:100%;left:0;right:0;height:calc(100vh - 88px);border-top:3px solid var(--sky);background:#fff;overflow:auto;display:none}
     body.nav-open nav.primary{display:block}
@@ -288,9 +295,15 @@
     .badges img.word{height:36px}
     .wrap{padding:0 20px}
     section{padding:72px 0}
-    .areas,.quote-grid,.values,.posts,.foot-grid{grid-template-columns:1fr}
+    .areas,.quote-grid,.values,.posts,.foot-grid,.stats .wrap,.team,.mega-cards{grid-template-columns:1fr}
+    .people{grid-template-columns:1fr!important}
+    .stat{border-left:0;border-top:1px solid rgba(255,255,255,.12);padding:24px 0}
+    .stat:first-child{border-top:0}
     .post.big{grid-column:auto}
-    .team,.people,.mega-cards{grid-template-columns:repeat(2,1fr)}
+    .area .body{display:contents}
+    .area h3{order:1;padding:20px 20px 14px;margin-bottom:0}
+    .area .ph,.area img{order:2;aspect-ratio:16/10}
+    .area p{order:3;padding:16px 20px 22px}
     .section-head{flex-direction:column;align-items:start}
   }
 
@@ -302,14 +315,3 @@
   .site-credit a:hover{color:#c5cfdb}
   .site-credit .tv-logo{height:1.2em;width:auto;opacity:.9;transition:opacity .2s,transform .2s}
   .site-credit a:hover .tv-logo{opacity:1;transform:translateY(-1px)}
-
-  .slide .crumbs{font-size:13px;color:rgba(255,255,255,.75);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-  .slide .crumbs a:hover{color:#fff}
-  .slide .crumbs span[aria-current]{color:var(--sky)}
-  .areas.ea-grid{grid-template-columns:repeat(3,1fr)}
-  .areas.ea-grid .ph{aspect-ratio:16/9}
-  .visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:26px 0 22px}
-  .visit-grid b{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:8px}
-  .visit-grid p{color:var(--ink);font-size:15.5px;line-height:1.6}
-  @media (max-width:960px){.areas.ea-grid{grid-template-columns:1fr 1fr}}
-  @media (max-width:600px){.areas.ea-grid,.visit-grid{grid-template-columns:1fr}}
