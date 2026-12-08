@@ -1647,7 +1647,8 @@ footer .logo img {
 }
 
 .consult [data-fs-success][data-fs-active] {
-
+  color: rgba(255, 255, 255, .55);
+  text-align: center;
   background: rgba(160, 193, 222, .15);
   border: 1px solid var(--sky);
   padding: 14px;
@@ -2802,7 +2803,6 @@ footer .logo img {
 }
 
 .cform [data-fs-success][data-fs-active] {
-
   background: var(--sky-soft);
   border: 1px solid var(--sky);
   padding: 18px;
