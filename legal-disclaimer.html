@@ -293,8 +293,7 @@
       const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle('on', l.getAttribute('href')==='#'+e.target.id)); } });},{rootMargin:'-45% 0px -50% 0px'});
       links.forEach(a=>{const s=document.querySelector(a.getAttribute('href')); s&&io.observe(s);});
     }
-    document.querySelectorAll('.consultForm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault(); f.style.display='none'; f.parentNode.querySelector('.sent').style.display='block';}));
-  })();
+})();
 </script>
 <div class="callbar"><a href="tel:4043829994">Call Now</a><a href="#consult">Free Consultation</a></div>
 <script>
@@ -304,9 +303,6 @@
     if(t.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)t.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -65% 0px'});t.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&io.observe(s)})}
     // case result filters
     document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));const c=b.dataset.f;document.querySelectorAll('.result').forEach(r=>r.hidden=!(c==='all'||r.dataset.c===c))}));
-    // contact page form preview
-    const cf=document.getElementById('contactForm');
-    if(cf)cf.addEventListener('submit',e=>{e.preventDefault();cf.style.display='none';document.getElementById('contactSent').style.display='block'});
-  })();
+})();
 </script></body>
 </html>

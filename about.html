@@ -1,3 +1,4 @@
+rem
 <!DOCTYPE html>
 <html lang="en">
 
@@ -72,7 +73,7 @@
                   <p>Experienced Georgia counsel for individuals and businesses — from boardroom disputes to the
                     courtroom.</p>
                   <a class="link-arrow" href="./practice-area.html">View all practice areas →</a>
-                <a class="link-arrow" href="tel:4043829994">Talk to an attorney →</a>
+                  <a class="link-arrow" href="tel:4043829994">Talk to an attorney →</a>
                 </div>
                 <div>
                   <div class="mega-cards">
@@ -158,8 +159,8 @@
                     <h4>Our Firm</h4>
                     <ul>
                       <li><a href="./about.html">About Our Firm <span>→</span></a></li>
-                    <li><a href="./who-we-are.html">Who We Are <span>→</span></a></li>
-                    <li><a href="./attorneys.html">All Attorneys &amp; Staff <span>→</span></a></li>
+                      <li><a href="./who-we-are.html">Who We Are <span>→</span></a></li>
+                      <li><a href="./attorneys.html">All Attorneys &amp; Staff <span>→</span></a></li>
                       <li><a href="./case-results.html">Case Results <span>→</span></a></li>
                       <li><a href="./testimonials.html">Testimonials <span>→</span></a></li>
                       <li><a href="./index.html#values">Our Core Values <span>→</span></a></li>
@@ -386,11 +387,13 @@
           <p>No cost and no obligation. Call to speak directly with an attorney, or send a few details and we'll call
             you.</p>
           <a class="big-phone" href="tel:4043829994">(404) 382-9994</a>
-          <form class="consultForm">
-            <input type="text" placeholder="Full name" required aria-label="Full name">
-            <input type="tel" placeholder="Phone" required aria-label="Phone">
-            <select aria-label="Practice area">
-              <option>Choose a practice area</option>
+          <form id="my-form">
+            <input type="text" name="name" placeholder="Full name" required aria-label="Full name" data-fs-field>
+        <span data-fs-error="name"></span>
+            <input type="tel" name="phone" placeholder="Phone" required aria-label="Phone" data-fs-field>
+        <span data-fs-error="phone"></span>
+            <select name="practice_area" aria-label="Practice area" data-fs-field>
+              <option value="">Choose a practice area</option>
               <option>Business Law</option>
               <option>Real Estate Law</option>
               <option>Criminal Defense</option>
@@ -401,13 +404,15 @@
               <option>Open Records Act</option>
               <option>Other / Not sure</option>
             </select>
-            <textarea rows="3" placeholder="Briefly describe your situation" aria-label="Your situation"></textarea>
-            <button class="btn" type="submit">Request a Call</button>
+        <span data-fs-error="practice_area"></span>
+            <textarea name="message" rows="3" placeholder="Briefly describe your situation" aria-label="Your situation" data-fs-field></textarea>
+        <span data-fs-error="message"></span>
+            <button class="btn" type="submit" data-fs-submit-btn>Request a Call</button>
             <small>Please don't include confidential details. Sending this form doesn't create an attorney-client
               relationship.</small>
           </form>
-          <div class="sent" role="status">Thanks. This is a design preview, so nothing was sent. On the live site, this
-            form emails the firm.</div>
+          <div data-fs-success>Thanks for your submission!</div>
+          <div data-fs-error>Oops! There was a problem submitting your form.</div>
         </div>
       </div>
     </div>
@@ -453,15 +458,15 @@
             <li><a href="./estate-administration-and-probate.html">Estate Administration &amp; Probate</a></li>
             <li><a href="./family-law-attorneys-atlanta-ga.html">Family Law</a></li>
             <li><a href="./open-records-act-request-and-litigation.html">Open Records Act</a></li>
-          <li><a href="./practice-area.html">All Practice Areas</a></li>
+            <li><a href="./practice-area.html">All Practice Areas</a></li>
           </ul>
         </div>
         <div>
           <h4>The Firm</h4>
           <ul>
             <li><a href="./about.html">About Our Firm</a></li>
-          <li><a href="./who-we-are.html">Who We Are</a></li>
-          <li><a href="./attorneys.html">Our Attorneys</a></li>
+            <li><a href="./who-we-are.html">Who We Are</a></li>
+            <li><a href="./attorneys.html">Our Attorneys</a></li>
             <li><a href="./case-results.html">Case Results</a></li>
             <li><a href="./testimonials.html">Testimonials</a></li>
             <li><a href="./blog.html">Blog</a></li>
@@ -500,15 +505,15 @@
     (function () {
       const items = [...document.querySelectorAll('.has-mega')];
       items.forEach(li => {
-        const btn=li.querySelector('button, a');
-      btn.addEventListener('click',e=>{
-        if(btn.tagName==='A'&&window.innerWidth>960) return;
-        if(btn.tagName==='A') e.preventDefault();
-        const open=!li.classList.contains('open');
-        items.forEach(o=>{o.classList.remove('open');o.querySelector('button, a').setAttribute('aria-expanded','false');});
-        if(open){li.classList.add('open');btn.setAttribute('aria-expanded','true');}
-      });
-      li.addEventListener('mouseleave',()=>{ if(window.innerWidth>960){li.classList.remove('open');btn.setAttribute('aria-expanded','false');} });
+        const btn = li.querySelector('button, a');
+        btn.addEventListener('click', e => {
+          if (btn.tagName === 'A' && window.innerWidth > 960) return;
+          if (btn.tagName === 'A') e.preventDefault();
+          const open = !li.classList.contains('open');
+          items.forEach(o => { o.classList.remove('open'); o.querySelector('button, a').setAttribute('aria-expanded', 'false'); });
+          if (open) { li.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+        });
+        li.addEventListener('mouseleave', () => { if (window.innerWidth > 960) { li.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
       });
       document.addEventListener('keydown', e => { if (e.key === 'Escape') { items.forEach(o => o.classList.remove('open')); document.activeElement && document.activeElement.blur(); } });
       document.addEventListener('click', e => { if (!e.target.closest('.has-mega')) items.forEach(o => o.classList.remove('open')); });
@@ -528,8 +533,7 @@
         const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id)); } }); }, { rootMargin: '-45% 0px -50% 0px' });
         links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); s && io.observe(s); });
       }
-      document.querySelectorAll('.consultForm').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.style.display = 'none'; f.parentNode.querySelector('.sent').style.display = 'block'; }));
-    })();
+})();
   </script>
   <div class="callbar"><a href="tel:4043829994">Call Now</a><a href="#consult">Free Consultation</a></div>
   <script>
@@ -539,11 +543,20 @@
       if (t.length) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) t.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)) }), { rootMargin: '-30% 0px -65% 0px' }); t.forEach(a => { const s = document.querySelector(a.getAttribute('href')); s && io.observe(s) }) }
       // case result filters
       document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b)); const c = b.dataset.f; document.querySelectorAll('.result').forEach(r => r.hidden = !(c === 'all' || r.dataset.c === c)) }));
-      // contact page form preview
-      const cf = document.getElementById('contactForm');
-      if (cf) cf.addEventListener('submit', e => { e.preventDefault(); cf.style.display = 'none'; document.getElementById('contactSent').style.display = 'block' });
-    })();
+})();
   </script>
+<script>
+  window.formspree =
+    window.formspree ||
+    function () {
+      (formspree.q = formspree.q || []).push(arguments);
+    };
+  formspree("initForm", {
+    formElement: "#my-form",
+    formId: "xqpbayqg",
+  });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 
 </html>

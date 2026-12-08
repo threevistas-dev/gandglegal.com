@@ -188,18 +188,19 @@
 <div class="wrap contact-grid">
   <div class="cform">
     <span class="eyebrow">Free Consultation</span><h2>Tell us about your situation</h2><p>We’ll review your message and call you back. If it’s urgent, please call (404) 382-9994.</p>
-    <form id="contactForm">
-      <label>First name<input type="text" required autocomplete="given-name"></label>
-      <label>Last name<input type="text" required autocomplete="family-name"></label>
-      <label>Phone<input type="tel" required autocomplete="tel"></label>
-      <label>Email<input type="email" autocomplete="email"></label>
-      <label class="full">Practice area<select><option>Choose a practice area</option><option>Business Law</option><option>Real Estate Law</option><option>Criminal Defense</option><option>Property Tax Appeals</option><option>Personal Injury</option><option>Estate Administration &amp; Probate</option><option>Family Law</option><option>Open Records Act</option><option>Other / Not sure</option></select></label>
-      <fieldset><legend>Preferred office</legend><label><input type="radio" name="off" checked> Atlanta</label><label><input type="radio" name="off"> Eatonton</label><label><input type="radio" name="off"> Either</label></fieldset>
-      <label class="full">How can we help?<textarea rows="5" placeholder="Briefly describe your situation"></textarea></label>
+    <form id="my-form">
+      <label>First name<input type="text" name="first_name" required autocomplete="given-name" data-fs-field><span data-fs-error="first_name"></span></label>
+      <label>Last name<input type="text" name="last_name" required autocomplete="family-name" data-fs-field><span data-fs-error="last_name"></span></label>
+      <label>Phone<input type="tel" name="phone" required autocomplete="tel" data-fs-field><span data-fs-error="phone"></span></label>
+      <label>Email<input type="email" name="email" autocomplete="email" data-fs-field><span data-fs-error="email"></span></label>
+      <label class="full">Practice area<select name="practice_area" data-fs-field><option value="">Choose a practice area</option><option>Business Law</option><option>Real Estate Law</option><option>Criminal Defense</option><option>Property Tax Appeals</option><option>Personal Injury</option><option>Estate Administration &amp; Probate</option><option>Family Law</option><option>Open Records Act</option><option>Other / Not sure</option></select><span data-fs-error="practice_area"></span></label>
+      <fieldset><legend>Preferred office</legend><label><input type="radio" name="preferred_office" value="Atlanta" checked data-fs-field> Atlanta</label><label><input type="radio" name="preferred_office" value="Eatonton" data-fs-field> Eatonton</label><label><input type="radio" name="preferred_office" value="Either" data-fs-field> Either</label><span data-fs-error="preferred_office"></span></fieldset>
+      <label class="full">How can we help?<textarea name="message" rows="5" placeholder="Briefly describe your situation" data-fs-field></textarea><span data-fs-error="message"></span></label>
       <small>Please don’t include confidential or sensitive details. Contacting us doesn’t create an attorney-client relationship. See our <a href="./privacy-policy.html" style="color:var(--sky-deep)">Privacy Policy</a>.</small>
-      <button class="btn" type="submit">Send Message</button>
+      <button class="btn" type="submit" data-fs-submit-btn>Send Message</button>
     </form>
-    <div class="sent" id="contactSent" role="status">Thanks. This is a design preview, so nothing was sent. On the live site, this form emails the firm.</div>
+    <div data-fs-success>Thanks for your submission!</div>
+    <div data-fs-error>Oops! There was a problem submitting your form.</div>
   </div>
   <div class="info-cards">
     <div class="info"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></svg></div><div><h3>Call us</h3><a class="big" href="tel:4043829994">(404) 382-9994</a><p>Speak directly with an attorney.</p></div></div>
@@ -331,8 +332,7 @@
       const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle('on', l.getAttribute('href')==='#'+e.target.id)); } });},{rootMargin:'-45% 0px -50% 0px'});
       links.forEach(a=>{const s=document.querySelector(a.getAttribute('href')); s&&io.observe(s);});
     }
-    document.querySelectorAll('.consultForm').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault(); f.style.display='none'; f.parentNode.querySelector('.sent').style.display='block';}));
-  })();
+})();
 </script>
 <div class="callbar"><a href="tel:4043829994">Call Now</a><a href="#consult">Free Consultation</a></div>
 <script>
@@ -342,9 +342,19 @@
     if(t.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)t.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -65% 0px'});t.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&io.observe(s)})}
     // case result filters
     document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));const c=b.dataset.f;document.querySelectorAll('.result').forEach(r=>r.hidden=!(c==='all'||r.dataset.c===c))}));
-    // contact page form preview
-    const cf=document.getElementById('contactForm');
-    if(cf)cf.addEventListener('submit',e=>{e.preventDefault();cf.style.display='none';document.getElementById('contactSent').style.display='block'});
-  })();
-</script></body>
+})();
+</script>
+<script>
+  window.formspree =
+    window.formspree ||
+    function () {
+      (formspree.q = formspree.q || []).push(arguments);
+    };
+  formspree("initForm", {
+    formElement: "#my-form",
+    formId: "xrpkbykp",
+  });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
 </html>
